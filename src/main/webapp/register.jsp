@@ -109,7 +109,7 @@
             <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
         </form>
         <p style="margin-top: 1.5rem; text-align: center; color: var(--text-muted);">
-            Already have an account? <a href="#" style="color: var(--primary-color);">Login here</a>
+            Already have an account? <a href="login.jsp" style="color: var(--primary-color);">Login here</a>
         </p>
     </div>
 

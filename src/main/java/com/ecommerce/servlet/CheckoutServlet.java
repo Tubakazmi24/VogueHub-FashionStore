@@ -16,6 +16,14 @@ public class CheckoutServlet extends HttpServlet {
     
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("user");
+        
+        if (user == null) {
+            request.setAttribute("error", "Please login to proceed to checkout.");
+            request.getRequestDispatcher("login.jsp").forward(request, response);
+            return;
+        }
+        
         List<CartItem> cart = (List<CartItem>) session.getAttribute("cart");
         
         if (cart == null || cart.isEmpty()) {
@@ -28,8 +36,15 @@ public class CheckoutServlet extends HttpServlet {
     
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession session = request.getSession();
-        List<CartItem> cart = (List<CartItem>) session.getAttribute("cart");
         User user = (User) session.getAttribute("user");
+        
+        if (user == null) {
+            request.setAttribute("error", "Please login to place an order.");
+            request.getRequestDispatcher("login.jsp").forward(request, response);
+            return;
+        }
+        
+        List<CartItem> cart = (List<CartItem>) session.getAttribute("cart");
         
         if (cart == null || cart.isEmpty()) {
             response.sendRedirect("home");
@@ -45,15 +60,13 @@ public class CheckoutServlet extends HttpServlet {
             total += item.getSubtotal();
         }
         
-        // Save to Database if user is logged in
-        if (user != null) {
-            OrderDAO orderDAO = new OrderDAO();
-            int orderId = orderDAO.createOrder(user.getId(), total, address);
-            
-            if (orderId != -1) {
-                for (CartItem item : cart) {
-                    orderDAO.addOrderItem(orderId, item.getProduct().getId(), item.getQuantity(), item.getProduct().getPrice());
-                }
+        // Save to Database
+        OrderDAO orderDAO = new OrderDAO();
+        int orderId = orderDAO.createOrder(user.getId(), total, address);
+        
+        if (orderId != -1) {
+            for (CartItem item : cart) {
+                orderDAO.addOrderItem(orderId, item.getProduct().getId(), item.getQuantity(), item.getProduct().getPrice());
             }
         }
         
