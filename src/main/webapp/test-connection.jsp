@@ -38,7 +38,7 @@
             try (Statement stmt = conn.createStatement();
                  ResultSet rs = stmt.executeQuery("SELECT name, price FROM products LIMIT 5")) {
                 while (rs.next()) {
-                    out.println("<li>" + rs.getString("name") + " - $" + rs.getDouble("price") + "</li>");
+                    out.println("<li>" + rs.getString("name") + " - ₹" + rs.getDouble("price") + "</li>");
                 }
             }
             out.println("</ul></div>");

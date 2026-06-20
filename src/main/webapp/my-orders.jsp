@@ -177,7 +177,7 @@
                         <h3>Order #VH-<%= 1000 + o.getId() %></h3>
                         <p>Placed on: <%= o.getOrderDate() %></p>
                     </div>
-                    <div class="total-price">$<%= String.format("%.2f", o.getTotalAmount()) %></div>
+                    <div class="total-price">₹<%= String.format("%.2f", o.getTotalAmount()) %></div>
                 </div>
                 
                 <div class="order-body">
@@ -211,7 +211,7 @@
                                 <img src="<%= img %>" alt="<%= item.getProductName() %>" class="item-img">
                                 <div class="item-info">
                                     <h4><%= item.getProductName() %></h4>
-                                    <p>Qty: <%= item.getQuantity() %> | Price: $<%= String.format("%.2f", item.getPrice()) %></p>
+                                    <p>Qty: <%= item.getQuantity() %> | Price: ₹<%= String.format("%.2f", item.getPrice()) %></p>
                                 </div>
                             </div>
                         <% } %>

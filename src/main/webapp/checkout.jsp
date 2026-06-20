@@ -119,7 +119,7 @@
             %>
                 <div class="summary-item">
                     <span><%= item.getProduct().getName() %> (x<%= item.getQuantity() %>)</span>
-                    <span>$<%= String.format("%.2f", item.getSubtotal()) %></span>
+                    <span>₹<%= String.format("%.2f", item.getSubtotal()) %></span>
                 </div>
             <% 
                     }
@@ -129,15 +129,15 @@
             %>
             <div class="summary-item" style="color: var(--text-muted);">
                 <span>Subtotal</span>
-                <span>$<%= String.format("%.2f", subtotal) %></span>
+                <span>₹<%= String.format("%.2f", subtotal) %></span>
             </div>
             <div class="summary-item" style="color: var(--text-muted);">
                 <span>Shipping</span>
-                <span>$<%= String.format("%.2f", shipping) %></span>
+                <span>₹<%= String.format("%.2f", shipping) %></span>
             </div>
             <div class="summary-item total-row">
                 <span>Total Amount</span>
-                <span>$<%= String.format("%.2f", total) %></span>
+                <span>₹<%= String.format("%.2f", total) %></span>
             </div>
             
             <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2rem; text-align: center;">

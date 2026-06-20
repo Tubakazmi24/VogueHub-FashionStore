@@ -157,7 +157,7 @@
         <div class="product-info">
             <span class="category-tag"><%= product.getCategoryName() %></span>
             <h1><%= product.getName() %></h1>
-            <div class="price-large">$<%= String.format("%.2f", product.getPrice()) %></div>
+            <div class="price-large">₹<%= String.format("%.2f", product.getPrice()) %></div>
             
             <span class="selector-label">Select Size</span>
             <div class="size-buttons">
@@ -217,7 +217,7 @@
                 <div class="feature-card animate" onclick="location.href='product-details?id=<%= rel.getId() %>'">
                     <img src="<%= relImg %>" alt="<%= rel.getName() %>" style="height: 250px;">
                     <h3><%= rel.getName() %></h3>
-                    <p class="price-tag">$<%= String.format("%.2f", rel.getPrice()) %></p>
+                    <p class="price-tag">₹<%= String.format("%.2f", rel.getPrice()) %></p>
                 </div>
             <% } %>
         </div>

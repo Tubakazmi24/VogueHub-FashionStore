@@ -227,9 +227,9 @@
                 <% if (currentTotal >= freeShippingThreshold) { %>
                     <span style="color: #10b981;">🎉 You've unlocked FREE SHIPPING!</span>
                 <% } else { %>
-                    <span>Add <span style="color: var(--primary);">$<%= String.format("%.2f", remaining) %></span> more for FREE SHIPPING</span>
+                    <span>Add <span style="color: var(--primary);">₹<%= String.format("%.2f", remaining) %></span> more for FREE SHIPPING</span>
                 <% } %>
-                <span>$<%= (int)freeShippingThreshold %></span>
+                <span>₹<%= (int)freeShippingThreshold %></span>
             </div>
             <div class="progress-container">
                 <div class="progress-bar" style="width: <%= progress %>%"></div>
@@ -263,14 +263,14 @@
                         <a href="update-cart?id=<%= item.getProduct().getId() %>&action=increase" 
                            style="background: var(--bg); color: var(--text-dark); text-decoration: none; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--border); font-weight: 700; transition: 0.3s;">+</a>
                     </div>
-                    <div class="price">$<%= String.format("%.2f", item.getSubtotal()) %></div>
+                    <div class="price">₹<%= String.format("%.2f", item.getSubtotal()) %></div>
                     <a href="update-cart?id=<%= item.getProduct().getId() %>&action=remove" style="color: #ef4444; text-decoration: none; font-size: 0.8rem; margin-left: 1rem;">Remove</a>
                 </div>
             <% 
                     }
             %>
                 <div class="cart-summary">
-                    <div class="total">Grand Total: <span>$<%= String.format("%.2f", total) %></span></div>
+                    <div class="total">Grand Total: <span>₹<%= String.format("%.2f", total) %></span></div>
                     <a href="checkout" class="btn-checkout">Proceed to Checkout</a>
                 </div>
             <% 

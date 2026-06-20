@@ -228,7 +228,7 @@
                             <span class="category-label"><%= product.getCategoryName() %></span>
                             <h3><%= product.getName() %></h3>
                             <div class="price-row">
-                                <span class="price">$<%= String.format("%.2f", product.getPrice()) %></span>
+                                <span class="price">₹<%= String.format("%.2f", product.getPrice()) %></span>
                                 <span class="view-details">VIEW →</span>
                             </div>
                         </div>

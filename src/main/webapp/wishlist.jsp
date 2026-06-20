@@ -141,7 +141,7 @@
                     <a href="remove-from-wishlist?id=<%= p.getId() %>" class="remove-wish">✕</a>
                     <img src="<%= imgPath %>" alt="<%= p.getName() %>" style="width: 100%; height: 280px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
                     <h3><%= p.getName() %></h3>
-                    <p class="price-tag" style="margin: 0.5rem 0;">$<%= String.format("%.2f", p.getPrice()) %></p>
+                    <p class="price-tag" style="margin: 0.5rem 0;">₹<%= String.format("%.2f", p.getPrice()) %></p>
                     <a href="add-to-cart?id=<%= p.getId() %>" class="btn-primary" style="display: block; text-align: center; margin-top: 1rem; text-decoration: none;">ADD TO BAG</a>
                 </div>
             <% 
